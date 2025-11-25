@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Nodo Gulbiani</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/NodoGulbiani/assets/main/code.png" sizes="32x32">
+<style>
+  :root {
+    --primary: #4f46e5;
+    --muted: #aaa;
+    --bg: #0f0f0f;
+    --text: #fff;
+    --max-width: 1000px;
+  }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); line-height:1.5;}
+  a { color: var(--primary); text-decoration:none; }
+  nav { position: fixed; top:0; width:100%; display:flex; justify-content:center; gap:20px; padding:12px 0; background: rgba(15,15,15,0.85); z-index:1000; transition:.3s; }
+  nav.scrolled { box-shadow:0 2px 6px rgba(0,0,0,0.6); }
+  nav .logo { font-weight:700; }
+  nav a { padding:4px 8px; font-weight:500; }
+  .hero { height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; overflow:hidden; }
+  .hero-inner { max-width:800px; z-index:1; }
+  .hero-left { margin-bottom:20px; }
+  .hero h1 { font-size:2.4rem; margin-bottom:12px; }
+  .lead { color: var(--muted); font-size:1rem; margin-bottom:16px; }
+  .btn { padding:10px 18px; border:none; cursor:pointer; border-radius:6px; font-weight:600; margin:4px; }
+  .btn-primary { background: var(--primary); color:#fff; }
+  .btn-ghost { background:transparent; color:#fff; border:1px solid #555; }
+  .scroll-hint { position:absolute; bottom:20px; width:100%; text-align:center; font-size:1rem; opacity:.6; }
+  .shape { position:absolute; border-radius:50%; opacity:.05; }
+  .shape.one { width:300px; height:300px; background:#4f46e5; top:10%; left:5%; }
+  .shape.two { width:500px; height:500px; background:#4f46e5; bottom:10%; right:5%; }
+  .shape.three { width:200px; height:200px; background:#4f46e5; top:40%; right:20%; }
+
+  section { padding:80px 20px; max-width: var(--max-width); margin:0 auto; }
+  .section-title { font-size:2rem; font-weight:700; margin-bottom:30px; text-align:center; }
+
+  .cols { display:flex; gap:20px; flex-wrap:wrap; }
+  .features { display:flex; flex-direction:column; gap:16px; }
+  .feature h3 { margin-bottom:4px; }
+  .panel { flex:1; background:#111; padding:16px; border-radius:8px; min-width:200px; }
+
+  .projects-grid { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+  .project-card { background:#111; border-radius:8px; overflow:hidden; width:300px; display:flex; flex-direction:column; }
+  .project-media img { width:100%; display:block; }
+  .project-info { padding:12px; }
+  .project-info h3 { margin-bottom:6px; }
+  .project-info p { margin-bottom:12px; color:var(--muted); }
+  .project-actions a { display:inline-block; margin-right:6px; margin-bottom:6px; }
+
+  .contact-wrap { display:flex; justify-content:center; }
+  .contact-card { background:#111; padding:20px; border-radius:8px; max-width:400px; width:100%; }
+  input, textarea { width:100%; padding:8px; border-radius:6px; border:none; margin-bottom:8px; background:#222; color:#fff; }
+  button { font-family:'Poppins',sans-serif; }
+
+  #lightbox { position:fixed; top:0; left:0; width:100%; height:100%; display:flex; justify-content:center; align-items:center; background:rgba(0,0,0,0.85); opacity:0; pointer-events:none; transition:.3s; }
+  #lightbox.active { opacity:1; pointer-events:auto; }
+  #lightbox img { max-width:90%; max-height:90%; border-radius:8px; }
+
+  .values { display:flex; gap:10px; flex-wrap:wrap; }
+  .value { background:#222; padding:6px 12px; border-radius:6px; }
+</style>
+</head>
+<body>
+
+<div id="site-loader"><div class="spinner" aria-hidden="true"></div></div>
+
+<nav id="mainNav">
+  <div class="logo">Nodo Gulbiani</div>
+  <a href="#features">What I Build</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header class="hero" id="home">
+  <div class="shape one"></div>
+  <div class="shape two"></div>
+  <div class="shape three"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <span class="brand">Nodo Gulbiani</span>
+      <h1>Crafting cross-platform experiences — fast, native, beautiful</h1>
+      <p class="lead">I build modern web and desktop apps with C++ performance cores and sleek JavaScript UI layers.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects">View Demos</a>
+        <a class="btn btn-ghost" href="#contact">Start a Project</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div style="text-align:center;color:var(--muted);font-size:13px">Native logic (C++) + Modern UI (JS)</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll ↓</div>
+</header>
+
+<section id="features">
+  <div class="section-title">What I Build</div>
+  <div class="cols">
+    <div>
+      <div class="features">
+        <div class="feature"><h3>Native-grade performance</h3><p>Core computations in portable C++ modules, compiled for desktop and server.</p></div>
+        <div class="feature"><h3>Web-first front-end</h3><p>React/Angular UIs: accessible, component-driven, fast.</p></div>
+        <div class="feature"><h3>Sync & Offline</h3><p>Optimized sync, background updates, resilient offline behavior.</p></div>
+        <div class="feature"><h3>Packaging & Releases</h3><p>CI pipelines, installers (Electron/Tauri) and reproducible builds.</p></div>
+      </div>
+    </div>
+    <aside class="panel">
+      <strong>Tech Stack</strong>
+      <div class="values">
+        <div class="value">C++</div>
+        <div class="value">JS/React/Angular</div>
+        <div class="value">Node.js</div>
+        <div class="value">SQLite/Postgres</div>
+        <div class="value">Docker/CI</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-title">Skills & Capabilities</div>
+  <div class="cols">
+    <div>
+      <div class="features">
+        <div class="feature"><h3>Programming Languages</h3><p>C++, JS, Python, HTML, CSS, SQL</p></div>
+        <div class="feature"><h3>Frameworks & Libraries</h3><p>React, Angular, Node.js, Electron, Tauri</p></div>
+        <div class="feature"><h3>Tools</h3><p>Git, Docker, Webpack, CI/CD, Cross-platform packaging</p></div>
+        <div class="feature"><h3>Design & UX</h3><p>Responsive design, Figma prototyping, UX/UI best practices</p></div>
+      </div>
+    </div>
+    <aside class="panel">
+      <strong>Core Strengths</strong>
+      <div class="values">
+        <div class="value">Performance-focused</div>
+        <div class="value">Clean Code</div>
+        <div class="value">Full Project Ownership</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-title">Selected Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-media"><img src="./assets/game2-BIpCMeZE.png" alt="Project 1"></div>
+      <div class="project-info">
+        <h3>Car Rental Platform</h3>
+        <p>Online car booking system with multiple models and payment options.</p>
+        <a class="btn btn-primary" href="" target="_blank">View Live</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-media"><img src="https://via.placeholder.com/300x180?text=Project+2" alt="Project 2"></div>
+      <div class="project-info">
+        <h3>Games Review Platform</h3>
+        <p>Explore detailed reviews, ratings and gameplay information.</p>
+        <a class="btn btn-primary" href="#" target="_blank">View Live</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-media"><img src="https://via.placeholder.com/300x180?text=Project+3" alt="Project 3"></div>
+      <div class="project-info">
+        <h3>Coupon Collecting</h3>
+        <p>Digital marketplace for gadgets, browse and purchase easily.</p>
+        <a class="btn btn-primary" href="#" target="_blank">View Live</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title">Contact / Start a Project</div>
+  <div class="contact-wrap">
+    <div class="contact-card">
+      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="company" placeholder="Company (optional)">
+        <textarea name="message" placeholder="Tell me about your project" required></textarea>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn btn-ghost" type="reset">Reset</button>
+          <button class="btn btn-primary" type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="lightbox" aria-hidden="true">
+  <img src="" alt="Preview">
+</div>
+
+<footer style="text-align:center; padding:20px;">
+  <div>&copy; 2025 Nodo Gulbiani</div>
+</footer>
+
+<script>
+  // Loader fade
+  window.addEventListener('load', ()=>{ document.getElementById('site-loader').remove(); });
+
+  // Navbar scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', ()=>{ nav.classList.toggle('scrolled', window.scrollY>40); });
+
+  // Smooth scroll
+  document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = lightbox.querySelector('img');
+  document.querySelectorAll('.project-media img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      lbImg.src = img.src;
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden','false');
+    });
+  });
+  lightbox.addEventListener('click', ()=>{
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden','true');
+    lbImg.src='';
+  });
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const data = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled=true; btn.textContent='Sending...';
+    try{
+      const res = await fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+      if(res.ok){ alert('Message sent!'); form.reset(); }
+      else alert('Problem sending message.');
+    } catch(err){ alert('Network error.'); }
+    btn.disabled=false; btn.textContent='Send';
+  });
+</script>
+</body>
+</html>
